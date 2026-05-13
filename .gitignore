@@ -1,0 +1,86 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# ========================
+# Virtual Environments
+# ========================
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ========================
+# Django
+# ========================
+*.log
+db.sqlite3
+db.sqlite3-journal
+local_settings.py
+
+# Media uploads & generated PDFs
+media/
+
+# Static collected files
+staticfiles/
+static_root/
+
+# ========================
+# ML Model Files (large)
+# ========================
+app1/ML/lookup.pkl
+app1/ML/hybrid_quantum_genomic_model.pth
+app1/ML/scaler.pkl
+app1/ML/review_map.pkl
+
+# ========================
+# Environment / Secrets
+# ========================
+.env
+.env.*
+*.secret
+secrets.json
+
+# ========================
+# IDE / Editor
+# ========================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ========================
+# Testing & Coverage
+# ========================
+.coverage
+htmlcov/
+.pytest_cache/
+*.test.db
+
+# ========================
+# Jupyter Notebooks
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# Node (if any JS tooling)
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
