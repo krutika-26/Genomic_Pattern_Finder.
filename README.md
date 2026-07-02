@@ -1,18 +1,32 @@
 # 🧬 Genomic Pattern Finder
 
-A hybrid **quantum-classical machine learning** web application built with Django that analyzes genomic variants from VCF files, predicts genetic disease risks, and generates detailed PDF diagnostic reports.
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.0-092E20?style=for-the-badge&logo=django&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![PennyLane](https://img.shields.io/badge/PennyLane-Quantum_ML-9B59B6?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Research_Only-orange?style=for-the-badge)
+
+**A hybrid quantum-classical machine learning web application that analyzes genomic variants, predicts genetic disease risks, and generates detailed PDF diagnostic reports.**
+
+[Features](#-features) · [Architecture](#-architecture) · [Installation](#-installation--setup) · [Usage](#-usage) · [Requirements](#-requirements)
+
+</div>
 
 ---
 
 ## 🌟 Features
 
-- 📂 **VCF File Upload** — Accepts standard `.vcf` genomic variant files
-- 🔬 **ClinVar Lookup** — Matches variants against a prebuilt ClinVar lookup index
-- ⚛️ **Hybrid Quantum-Classical Model** — Uses PennyLane quantum circuits combined with PyTorch for disease classification
-- 🧪 **Mutation Analysis** — Classifies variants as Pathogenic / Likely Pathogenic / Uncertain Significance / Likely Benign
-- 📊 **Risk Categorization** — Labels each variant as HIGH RISK, MODERATE RISK, or LOW RISK
-- 📄 **PDF Report Generation** — Produces a detailed genomic diagnostic PDF report for each patient
-- 🌐 **Django Web Interface** — Clean UI for submitting, analyzing, and downloading reports
+| Feature | Description |
+|---------|-------------|
+| 📂 **VCF File Upload** | Accepts standard `.vcf` genomic variant files |
+| 🔬 **ClinVar Lookup** | Matches variants against a prebuilt ClinVar lookup index |
+| ⚛️ **Hybrid Quantum-Classical Model** | Uses PennyLane quantum circuits with PyTorch for disease classification |
+| 🧪 **Mutation Analysis** | Classifies variants as Pathogenic / Likely Pathogenic / Uncertain / Likely Benign |
+| 📊 **Risk Categorization** | Labels each variant as HIGH RISK, MODERATE RISK, or LOW RISK |
+| 📄 **PDF Report Generation** | Produces a detailed genomic diagnostic PDF report per patient |
+| 🌐 **Django Web Interface** | Clean UI for submitting, analyzing, and downloading reports |
 
 ---
 
@@ -28,30 +42,71 @@ A hybrid **quantum-classical machine learning** web application built with Djang
 
 ---
 
+## 🏗️ Architecture
+
+```
+                    ┌─────────────────────────────────────┐
+                    │         Django Web Interface         │
+                    │   (Upload VCF → Analyze → Report)    │
+                    └────────────────┬────────────────────┘
+                                     │
+                    ┌────────────────▼────────────────────┐
+                    │          VCF File Parser             │
+                    │       (PyVCF → variant list)         │
+                    └────────────────┬────────────────────┘
+                                     │
+                    ┌────────────────▼────────────────────┐
+                    │         ClinVar Lookup Index         │
+                    │   (pandas DataFrame → feature vec)   │
+                    └────────────────┬────────────────────┘
+                                     │
+              ┌──────────────────────▼──────────────────────┐
+              │      Hybrid Quantum-Classical Model          │
+              │                                              │
+              │  Linear(5→5) → PennyLane Quantum Circuit    │
+              │  (AngleEmbedding + StronglyEntanglingLayers) │
+              │  → Linear(5→5) → Softmax                    │
+              └──────────────────────┬──────────────────────┘
+                                     │
+                    ┌────────────────▼────────────────────┐
+                    │       PDF Report (ReportLab)         │
+                    │  Scores + Variants + Mutation Table  │
+                    └─────────────────────────────────────┘
+```
+
+---
+
 ## 🗂️ Project Structure
 
 ```
-genome/                         # Django project root
-├── app1/                       # Main application
-│   ├── ML/                     # ML model files (not included in repo — see below)
-│   │   ├── hybrid_quantum_genomic_model.pth
-│   │   ├── lookup.pkl
-│   │   ├── scaler.pkl
-│   │   └── review_map.pkl
-│   ├── views.py                # Core logic: VCF parsing, inference, PDF generation
-│   ├── models.py
-│   ├── urls.py
-│   └── migrations/
-├── genome/                     # Django settings & URL config
+genomic_pattern_finder/
+├── app1/                          # Main Django application
+│   ├── ML/                        # ML model files (⚠️ not in repo — see below)
+│   │   ├── hybrid_quantum_genomic_model.pth   # Trained quantum-classical model
+│   │   ├── lookup.pkl                          # ClinVar variant lookup index
+│   │   ├── scaler.pkl                          # Feature scaler (sklearn)
+│   │   └── review_map.pkl                      # ClinVar review status scores
+│   ├── migrations/                # Django DB migrations
+│   ├── views.py                   # Core logic: VCF parsing, inference, PDF generation
+│   ├── models.py                  # GenomeUpload model
+│   ├── urls.py                    # App-level URL routing
+│   ├── admin.py
+│   └── apps.py
+│
+├── genome/                        # Django project configuration
 │   ├── settings.py
-│   └── urls.py
-├── templates/                  # HTML templates
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── templates/                     # HTML templates
+│   ├── base.html
 │   ├── home.html
 │   ├── analysis.html
-│   ├── result.html
-│   └── base.html
-├── static/                     # Static assets (CSS)
-├── media/                      # Uploaded VCF files & generated PDFs (auto-created)
+│   └── result.html
+│
+├── static/                        # Static assets (CSS, JS, images)
+├── media/                         # Auto-created: uploaded VCFs & generated PDFs
 ├── manage.py
 └── requirements.txt
 ```
@@ -60,11 +115,17 @@ genome/                         # Django project root
 
 ## ⚙️ Installation & Setup
 
+### Prerequisites
+
+- Python 3.10 or higher
+- pip
+- Git
+
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/krutika-26/Genomic_Pattern_Finder..git
-cd Genomic_Pattern_Finder.
+git clone https://github.com/amaljithkh/genomic_pattern_finder.git
+cd genomic_pattern_finder
 ```
 
 ### 2. Create & Activate a Virtual Environment
@@ -75,7 +136,7 @@ python -m venv env
 # Windows
 env\Scripts\activate
 
-# macOS/Linux
+# macOS / Linux
 source env/bin/activate
 ```
 
@@ -87,16 +148,25 @@ pip install -r requirements.txt
 
 ### 4. Place ML Model Files
 
+> ⚠️ The ML model files are **not included** in this repository due to their large size (the ClinVar lookup index alone is ~43 MB). You must place them manually.
+
 Download and place the following files into `app1/ML/`:
 
 | File | Description |
 |------|-------------|
 | `hybrid_quantum_genomic_model.pth` | Trained hybrid quantum-classical PyTorch model |
-| `lookup.pkl` | ClinVar variant lookup index (pandas DataFrame) |
-| `scaler.pkl` | Feature scaler (sklearn) |
-| `review_map.pkl` | ClinVar review status score mapping |
+| `lookup.pkl` | ClinVar variant lookup index (indexed pandas DataFrame) |
+| `scaler.pkl` | Feature scaler (scikit-learn `StandardScaler`) |
+| `review_map.pkl` | ClinVar review status → numeric score mapping |
 
-> ⚠️ These files are **not included** in the repository due to their large size. Place them manually in `app1/ML/`.
+```
+app1/
+└── ML/
+    ├── hybrid_quantum_genomic_model.pth
+    ├── lookup.pkl
+    ├── scaler.pkl
+    └── review_map.pkl
+```
 
 ### 5. Apply Migrations
 
@@ -110,48 +180,87 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Then open your browser and visit: **http://127.0.0.1:8000/**
+Open your browser and navigate to: **http://127.0.0.1:8000/**
 
 ---
 
 ## 🚀 Usage
 
-1. Navigate to the home page
-2. Upload a `.vcf` genomic variant file
-3. Enter a Patient ID
-4. Click **Analyze** to identify high-risk variants
-5. Click **Generate Report** to run the quantum model and download the PDF report
+1. **Home Page** — Navigate to `http://127.0.0.1:8000/`
+2. **Upload** — Upload a `.vcf` genomic variant file and enter a Patient ID
+3. **Analyze** — Click **Analyze** to identify and display high-risk variants
+4. **Generate Report** — Click **Generate Report** to run the quantum classification model
+5. **Download** — Download the auto-generated PDF diagnostic report
+
+### Sample VCF Format
+
+```
+##fileformat=VCFv4.1
+#CHROM  POS     ID  REF  ALT  QUAL  FILTER  INFO
+1       925952  .   G    A    .     .       .
+2       179511  .   C    T    .     .       .
+```
+
+---
+
+## ⚛️ Quantum Model Details
+
+The quantum classification model uses **5 qubits** with:
+- **AngleEmbedding** — encodes normalized genomic features as rotation angles
+- **StronglyEntanglingLayers** — 2 layers of parameterized entangling gates
+- **PauliZ expectation values** — 5 measurement outputs mapped to 5 disease classes
+
+The hybrid architecture wraps the quantum circuit as a `TorchLayer` inside a `nn.Sequential` model:
+
+```
+Linear(5→5) → [Quantum Circuit] → Linear(5→5) → Softmax
+```
 
 ---
 
 ## 📦 Requirements
 
-Key dependencies (see `requirements.txt` for full list):
+Key dependencies (see [`requirements.txt`](requirements.txt) for the full pinned list):
 
-| Package | Purpose |
-|---------|---------|
-| Django | Web framework |
-| PyTorch | Deep learning |
-| PennyLane | Quantum ML circuits |
-| pandas / numpy | Data processing |
-| joblib | ML model serialization |
-| pyvcf | VCF file parsing |
-| reportlab | PDF report generation |
-| scikit-learn | Feature scaling |
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `django` | 6.0 | Web framework |
+| `torch` | latest | Deep learning / quantum layer |
+| `pennylane` | latest | Quantum ML circuits |
+| `pennylane-torch` | latest | PennyLane–PyTorch integration |
+| `pandas` | latest | Data manipulation |
+| `numpy` | latest | Numerical computing |
+| `joblib` | latest | Model serialization |
+| `pyvcf` | latest | VCF file parsing |
+| `reportlab` | latest | PDF report generation |
+| `scikit-learn` | latest | Feature scaling |
 
 ---
 
-## 🔒 Notes
+## 🔒 Security & Configuration Notes
 
-- `db.sqlite3` is included for development convenience but should **not** be used in production.
-- The `media/` directory is auto-created at runtime for uploaded files and generated reports.
-- `env/` (virtual environment) is excluded from version control via `.gitignore`.
+- **`SECRET_KEY`** — Replace the default Django secret key with a secure value before any public deployment. Use an environment variable:
+  ```python
+  SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'fallback-only-for-dev')
+  ```
+- **`DEBUG = False`** — Always set to `False` in production
+- **`ALLOWED_HOSTS`** — Add your domain(s) before deploying
+- **`db.sqlite3`** — Excluded from version control. Suitable for development only; use PostgreSQL/MySQL in production
+- **`media/`** — Auto-created at runtime for uploaded VCF files and generated PDF reports
 
 ---
 
 ## 🤝 Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Contributions are welcome! To contribute:
+
+1. Fork this repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m 'Add your feature'`
+4. Push to the branch: `git push origin feature/your-feature`
+5. Open a Pull Request
+
+For major changes, please open an issue first to discuss the proposed changes.
 
 ---
 
@@ -159,4 +268,12 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 
 This project is intended for **research and educational purposes only**.
 
-> ⚠️ **Disclaimer:** This tool is not a certified medical diagnostic device. Predictions are for research use only and should not be used for clinical decisions.
+> ⚠️ **Disclaimer:** This tool is **not a certified medical diagnostic device**. All predictions are for research use only and must **not** be used for clinical decisions or patient care.
+
+---
+
+<div align="center">
+
+Made with ❤️ | Genomic Pattern Finder &copy; 2026
+
+</div>
